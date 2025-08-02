@@ -1,5 +1,5 @@
-### Get Service-A
-GET http://localhost:8080/serviceA
+### Get products from ms-inventory
+GET http://localhost:8080/products
 
 ### Get Service-B
 GET http://localhost:8080/serviceB
