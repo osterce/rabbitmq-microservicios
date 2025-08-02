@@ -1,0 +1,11 @@
+### Get Service-A
+GET http://localhost:8080/serviceA
+
+### Get Service-B
+GET http://localhost:8080/serviceB
+
+### Get Service-C
+GET http://localhost:8080/serviceC
+
+### Get Service Pet
+GET http://localhost:8080/api/pets

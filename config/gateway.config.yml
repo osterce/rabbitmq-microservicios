@@ -1,0 +1,99 @@
+http:
+  port: 8080
+admin:
+  port: 9876
+  host: localhost
+apiEndpoints:
+  api:
+    host: localhost
+    paths: '/ip'
+  serviceA:
+    host: localhost
+    methods: 'GET, POST, PUT'
+    paths: '/serviceA*'
+  serviceB:
+    host: localhost
+    methods: 'GET, POST, PUT'
+    paths: '/serviceB*'
+  serviceC:
+    host: localhost
+    methods: 'GET, POST, PUT'
+    paths: '/serviceC*'
+  servicePet:
+    host: localhost
+    methods: 'GET, POST, PUT'
+    paths: '/api/pets*'
+serviceEndpoints:
+  httpbin:
+    url: 'https://httpbin.org'
+  serviceA:
+    url: 'http://localhost:3001'
+  serviceB:
+    url: 'http://localhost:3002'
+  serviceC:
+    url: 'http://localhost:3003'
+  servicePet:
+    url: 'http://localhost:3000'
+policies:
+  - basic-auth
+  - cors
+  - expression
+  - key-auth
+  - log
+  - oauth2
+  - proxy
+  - rate-limit
+pipelines:
+  default:
+    apiEndpoints:
+      - api
+    policies:
+    # Uncomment `key-auth:` when instructed to in the Getting Started guide.
+    # - key-auth:
+      - proxy:
+          - action:
+              serviceEndpoint: httpbin
+              changeOrigin: true
+  serviceA:
+    apiEndpoints:
+      - serviceA
+    policies:
+      - rate-limit:
+          - action:
+              max: 10
+              windowMS: 120000
+              rateLimitBy: "${req.hostname}"
+      - proxy:
+          - action:
+              serviceEndpoint: serviceA
+              changeOrigin: true
+  serviceB:
+    apiEndpoints:
+      - serviceB
+    policies:
+    # Uncomment `key-auth:` when instructed to in the Getting Started guide.
+    # - key-auth:
+      - proxy:
+          - action:
+              serviceEndpoint: serviceB
+              changeOrigin: true
+  serviceC:
+    apiEndpoints:
+      - serviceC
+    policies:
+    # Uncomment `key-auth:` when instructed to in the Getting Started guide.
+    # - key-auth:
+      - proxy:
+          - action:
+              serviceEndpoint: serviceC
+              changeOrigin: true
+  servicePet:
+    apiEndpoints:
+      - servicePet
+    policies:
+    # Uncomment `key-auth:` when instructed to in the Getting Started guide.
+    # - key-auth:
+      - proxy:
+          - action:
+              serviceEndpoint: servicePet
+              changeOrigin: true

@@ -1,0 +1,43 @@
+//PETS
+### Create a new pet
+POST http://localhost:3000/api/pets/
+Content-Type: application/json
+
+{
+    "name": "Rocky",
+    "species": "Dog",
+    "age": 3,
+    "price": 350
+}
+
+### Get all pets
+GET http://localhost:3000/api/pets/
+
+### Get Pet By Id
+GET http://localhost:3000/api/pets/6886e8547dc59f0ca07cdbfa
+
+### Update pet
+PUT http://localhost:3000/api/pets/6886e8547dc59f0ca07cdbfa
+Content-Type: application/json
+
+{
+    "name": "Hugo",
+    "species": "Dog",
+    "age": 5,
+    "price": 200
+}
+
+### DELETE Pet
+DELETE http://localhost:3000/api/pets/6886e5772ff9d41ebabf7666
+
+//STORE
+### Get all available pets
+GET http://localhost:3000/api/store/pets
+
+### Checkout pets
+POST http://localhost:3000/api/store/checkout
+Content-Type: application/json
+
+{
+    "petIds": ["6886e55f2ff9d41ebabf7664", "6886e58d2ff9d41ebabf7668"]
+}
