@@ -1,4 +1,6 @@
 import express from 'express';
+import cors from 'cors';
+
 import connectDB from './config/db.js';
 import Product from './models/productModel.js';
 import ProductRepository from './repositories/productRepository.js';
@@ -7,6 +9,13 @@ import ProductController from './controllers/productController.js';
 import productRoutes from './routes/productRoutes.js';
 
 const app = express();
+// CORS config (ajusta según tu entorno)
+
+app.use(cors({
+  origin: 'http://localhost:5173',
+  credentials: true
+}));
+
 app.use(express.json());
 
 // Inyección de dependencias
