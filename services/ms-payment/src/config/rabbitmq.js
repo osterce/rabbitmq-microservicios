@@ -9,6 +9,7 @@ export const connectRabbitMQ = async () => {
 
     // Asegurar la cola para procesamiento de pago
     await channel.assertQueue('payment.process', { durable: true });
+    await channel.assertQueue('inventory.confirm', { durable: true });
 
     console.log('Connected to RabbitMQ - payment');
 

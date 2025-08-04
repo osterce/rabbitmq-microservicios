@@ -1,5 +1,5 @@
 import dotenv from 'dotenv';
-import { app, connectDB } from './src/app.js';
+import { app, connectDB, inventoryService } from './src/app.js';
 import { connectRabbitMQ } from './src/config/rabbitmq.js';
 import { startInventoryConsumer } from './src/consumers/inventoryConsumer.js';
 
@@ -14,7 +14,12 @@ const startServer = async () => {
   await connectRabbitMQ();
 
   // Iniciar consumidor
-  startInventoryConsumer();
+  startInventoryConsumer(inventoryService);
+
+  // Verificar reservas expiradas cada minuto
+  setInterval(() => {
+    inventoryService.checkExpiredReservations();
+  }, 60 * 1000);
 
   app.listen(PORT, () => console.log(`Inventory MS running on port ${PORT}`));
 };

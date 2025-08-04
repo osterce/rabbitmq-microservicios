@@ -9,6 +9,8 @@ export const connectRabbitMQ = async () => {
 
     // Asegurar la cola para reservas
     await channel.assertQueue('inventory.reserve', { durable: true });
+    await channel.assertQueue('inventory.confirm', { durable: true });
+
 
     console.log('Connected to RabbitMQ - inventory');
 
