@@ -1,6 +1,34 @@
 ### Get products from ms-inventory
 GET http://localhost:8080/products
 
+### Crear una orden
+POST http://localhost:8080/orders
+Content-Type: application/json
+
+{
+  "user_id": 101,
+  "items": [
+    {
+      "productId": "64e16c925f86b1a6dfcd4321",
+      "name": "Ramo de Rosas",
+      "quantity": 2,
+      "price": 50.0
+    },
+    {
+      "productId": "64e16c925f86b1a6dfcd4322",
+      "name": "Tulipanes",
+      "quantity": 1,
+      "price": 30.0
+    }
+  ],
+  "totalAmount": 130.0,
+  "status": "PENDING",
+  "paymentMethod": "CARD"
+}
+
+### Obtener todas las órdenes
+GET http://localhost:8080/orders
+
 ### Get Service-B
 GET http://localhost:8080/serviceB
 

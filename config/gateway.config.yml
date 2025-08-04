@@ -1,5 +1,8 @@
 http:
   port: 8080
+  middleware:
+    - body-parser
+    - express-gateway-plugin
 admin:
   port: 9876
   host: localhost
@@ -11,10 +14,14 @@ apiEndpoints:
     host: localhost
     methods: 'GET, POST, PUT'
     paths: '/products*'
-  serviceB:
+  ms-ecommerce:
     host: localhost
-    methods: 'GET, POST, PUT'
-    paths: '/serviceB*'
+    paths: '/orders*'  # <-- * obligatorio para que coincida con /orders y /orders/
+    methods:
+      - GET
+      - POST
+      - PUT
+      - OPTIONS 
   serviceC:
     host: localhost
     methods: 'GET, POST, PUT'
@@ -28,7 +35,7 @@ serviceEndpoints:
     url: 'https://httpbin.org'
   ms-inventory:
     url: 'http://localhost:3001'
-  serviceB:
+  ms-ecommerce:
     url: 'http://localhost:3002'
   serviceC:
     url: 'http://localhost:3003'
@@ -58,24 +65,34 @@ pipelines:
     apiEndpoints:
       - ms-inventory
     policies:
-      - rate-limit:
-          - action:
-              max: 10
-              windowMS: 120000
-              rateLimitBy: "${req.hostname}"
+      #- rate-limit:
+      #    - action:
+      #        max: 10
+      #        windowMS: 120000
+      #        rateLimitBy: "${req.hostname}"
       - proxy:
           - action:
               serviceEndpoint: ms-inventory
               changeOrigin: true
-  serviceB:
+  ms-ecommerce:
     apiEndpoints:
-      - serviceB
+      - ms-ecommerce
     policies:
-    # Uncomment `key-auth:` when instructed to in the Getting Started guide.
-    # - key-auth:
+      - cors:
+          - action:
+              origin: 'http://localhost:5173'
+              methods:
+                - GET
+                - POST
+                - PUT
+                - DELETE
+              headers:
+                - Content-Type
+              credentials: true
+              preflightContinue: false
       - proxy:
           - action:
-              serviceEndpoint: serviceB
+              serviceEndpoint: ms-ecommerce
               changeOrigin: true
   serviceC:
     apiEndpoints:
