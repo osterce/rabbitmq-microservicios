@@ -1,6 +1,7 @@
 import { getChannel } from '../config/rabbitmq.js';
+import { inventoryService } from '../app.js';
 
-export const startInventoryConsumer = (inventoryService) => {
+export const startInventoryConsumer = () => {
   const channel = getChannel();
 
   // Consumer para reservas
@@ -27,7 +28,8 @@ export const startInventoryConsumer = (inventoryService) => {
       if (data.status === 'success') {
         await inventoryService.confirmReservation(data.orderId);
       } else {
-        await inventoryService.cancelReservation(data.orderId);
+        // No hacemos nada, la reserva sigue PENDING y el job la cancelará
+        console.log(`Pago rechazado para la orden ${data.orderId}. La reserva expirará automáticamente.`);
       }
 
       channel.ack(msg);

@@ -2,10 +2,6 @@ import { Reservation } from '../models/reservationModel.js';
 import Product from '../models/productModel.js'
 
 export default class InventoryService {
-  constructor(ReservationModel, ProductModel) {
-    this.Reservation = ReservationModel;
-    this.Product = ProductModel;
-  }
   // Reservar stock temporalmente
   async reserveItems(orderData) {
     // 1. Reducir stock disponible temporalmente
@@ -36,7 +32,7 @@ export default class InventoryService {
 
     if (!reservation) throw new Error('Reserva no encontrada');
 
-    reservation.status = 'CONFIRMED';
+    reservation.status = 'SUCCESS';
     await reservation.save();
 
     // Los productos ya están descontados, no hacemos nada más

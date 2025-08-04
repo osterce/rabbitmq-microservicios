@@ -10,10 +10,13 @@ const reservationSchema = new mongoose.Schema({
       price: Number
     }
   ],
-  status: { type: String, enum: ['PENDING', 'CONFIRMED', 'EXPIRED', 'CANCELLED'], default: 'PENDING' },
+  status: { type: String, enum: ['PENDING', 'SUCCESS', 'CANCELLED'], default: 'PENDING' },
   user_id: Number,
   expireAt: { type: Date, required: true }
 }, { timestamps: true });
+
+// TTL: documento se elimina automáticamente 12h después de expireAt
+reservationSchema.index({ expireAt: 1 }, { expireAfterSeconds: 0 });
 
 
 

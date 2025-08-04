@@ -3,7 +3,6 @@ import cors from 'cors';
 
 import connectDB from './config/db.js';
 import Product from './models/productModel.js';
-import { Reservation } from './models/reservationModel.js';
 import ProductRepository from './repositories/productRepository.js';
 import ProductService from './services/productService.js';
 import InventoryService from './services/inventoryService.js';
@@ -23,7 +22,7 @@ app.use(express.json());
 // Inyección de dependencias
 const productRepo = new ProductRepository(Product);
 const productService = new ProductService(productRepo);
-const inventoryService = new InventoryService(Reservation, Product);
+const inventoryService = new InventoryService();
 const productController = new ProductController(productService);
 
 app.use('/products', productRoutes(productController));

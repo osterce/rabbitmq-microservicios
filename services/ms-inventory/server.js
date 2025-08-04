@@ -14,7 +14,7 @@ const startServer = async () => {
   await connectRabbitMQ();
 
   // Iniciar consumidor
-  startInventoryConsumer(inventoryService);
+  startInventoryConsumer();
 
   // Verificar reservas expiradas cada minuto
   setInterval(() => {
