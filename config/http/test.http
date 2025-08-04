@@ -26,14 +26,35 @@ Content-Type: application/json
   "paymentMethod": "CARD"
 }
 
+
 ### Obtener todas las órdenes
 GET http://localhost:8080/orders
 
-### Get Service-B
-GET http://localhost:8080/serviceB
 
-### Get Service-C
-GET http://localhost:8080/serviceC
+### Pago exitoso (user_Id par)
+POST http://localhost:8080/payments
+Content-Type: application/json
 
-### Get Service Pet
-GET http://localhost:8080/api/pets
+{
+  "_id": "64f01fce2b3f5a00123abcd1",
+  "orderId": "64f01fce2b3f5a00123abcd2",
+  "user_Id": 102,
+  "totalAmount": 120.50,
+  "paymentMethod": "credit_card",
+  "transactionId": "TX1234567890",
+  "createdAt": "2025-08-02T20:00:00Z"
+}
+
+### Pago rechazado (user_Id impar)
+POST http://localhost:8080/payments
+Content-Type: application/json
+
+{
+  "_id": "64f01fce2b3f5a00123abcd3",
+  "orderId": "64f01fce2b3f5a00123abcd5",
+  "user_Id": "64f01fce2b3f5a00123abcd7",
+  "totalAmount": 99.99,
+  "paymentMethod": "paypal",
+  "transactionId": "TX9876543210",
+  "createdAt": "2025-08-02T20:05:00Z"
+}

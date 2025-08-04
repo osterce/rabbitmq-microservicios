@@ -21,15 +21,12 @@ apiEndpoints:
       - GET
       - POST
       - PUT
-      - OPTIONS 
-  serviceC:
+      - OPTIONS
+  ms-payment:
     host: localhost
     methods: 'GET, POST, PUT'
-    paths: '/serviceC*'
-  servicePet:
-    host: localhost
-    methods: 'GET, POST, PUT'
-    paths: '/api/pets*'
+    paths: '/payments*'
+
 serviceEndpoints:
   httpbin:
     url: 'https://httpbin.org'
@@ -37,10 +34,8 @@ serviceEndpoints:
     url: 'http://localhost:3001'
   ms-ecommerce:
     url: 'http://localhost:3002'
-  serviceC:
+  ms-payment:
     url: 'http://localhost:3003'
-  servicePet:
-    url: 'http://localhost:3000'
 policies:
   - basic-auth
   - cors
@@ -94,23 +89,13 @@ pipelines:
           - action:
               serviceEndpoint: ms-ecommerce
               changeOrigin: true
-  serviceC:
+  ms-payment:
     apiEndpoints:
-      - serviceC
+      - ms-payment
     policies:
     # Uncomment `key-auth:` when instructed to in the Getting Started guide.
     # - key-auth:
       - proxy:
           - action:
-              serviceEndpoint: serviceC
-              changeOrigin: true
-  servicePet:
-    apiEndpoints:
-      - servicePet
-    policies:
-    # Uncomment `key-auth:` when instructed to in the Getting Started guide.
-    # - key-auth:
-      - proxy:
-          - action:
-              serviceEndpoint: servicePet
+              serviceEndpoint: ms-payment
               changeOrigin: true
